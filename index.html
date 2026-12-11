@@ -3,66 +3,454 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Clip Publisher</title>
+  <title>Creator Clip Publisher — Creator Video Publishing &amp; Analytics Tool</title>
+  <meta name="description" content="Creator Clip Publisher helps creators review, caption, configure privacy and interaction settings, publish original video clips to TikTok, and track performance." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <style>
     :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
       line-height: 1.6;
       color: #0f172a;
       background: #f1f5f9;
+    }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: #334155; }
+    .nav-links a:hover { color: #0f172a; text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: 2.35rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+    /* Preview card */
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .preview-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem; }
+    .preview-brand img { width: 22px; height: 22px; border-radius: 5px; }
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .preview-field { margin-bottom: 12px; }
+    .preview-label { font-size: 0.76rem; font-weight: 700; color: #475569; margin-bottom: 4px; display: block; }
+    .preview-box {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: #1e293b;
+    }
+    .preview-checks {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #334155;
+      margin: 10px 0;
+    }
+    .preview-notice {
+      font-size: 0.74rem;
+      color: #475569;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { margin: 0 0 8px; font-size: 1.65rem; }
+    .section-head p { margin: 0; color: #475569; max-width: 680px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
     .card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      padding: 20px;
     }
-    h1 { margin-top: 0; font-size: 1.75rem; }
-    .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; font-size: 0.92rem; color: #475569; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      background: #0f172a;
+      background: #2563eb;
       color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
     }
-    .btn:hover { opacity: 0.9; }
-    footer { margin-top: 28px; font-size: 0.85rem; color: #475569; }
+
+    /* Compliance list */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .compliance-list { margin: 0; padding-left: 18px; color: #334155; font-size: 0.93rem; }
+    .compliance-list li { margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.faq-item p { margin: 10px 0 0; font-size: 0.92rem; color: #475569; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 26px 0;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+      .grid-3, .grid-4, .compliance-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+
     @media (prefers-color-scheme: dark) {
       body { color: #f1f5f9; background: #0f172a; }
-      .card { background: #1e293b; border-color: #334155; }
-      .btn { background: #2563eb; color: #ffffff; }
-      footer { color: #94a3b8; }
+      a { color: #60a5fa; }
+      header { background: rgba(15, 23, 42, 0.94); border-bottom-color: #334155; }
+      .brand { color: #f8fafc; }
+      .nav-links a { color: #cbd5e1; }
+      .nav-links a:hover { color: #ffffff; }
+      .eyebrow { background: #1e3a8a; color: #bfdbfe; }
+      .hero p, .section-head p, .card p, .compliance-list, details.faq-item p { color: #cbd5e1; }
+      .btn-secondary { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+      .preview-card, .card, details.faq-item, footer { background: #1e293b; border-color: #334155; }
+      .preview-top { border-bottom-color: #334155; }
+      .preview-label, .preview-notice, footer { color: #94a3b8; }
+      .preview-box { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+      .preview-checks { color: #cbd5e1; }
+      .pill { background: #14532d; color: #bbf7d0; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Creator Clip Publisher</h1>
-    <p>
-      Creator Clip Publisher is a private personal publishing utility used by an
-      individual content creator to review, caption, configure privacy and
-      interaction settings, and publish original video clips to TikTok.
-    </p>
-    <p>
-      This tool is intended strictly for private, single-creator use and does not
-      offer public sign-ups, third-party accounts, or data resale.
-    </p>
-    <div class="links">
-      <a class="btn" href="./privacy.html">Privacy Policy</a>
-      <a class="btn" href="./terms.html">Terms of Service</a>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="Creator Clip Publisher icon" />
+        <span>Creator Clip Publisher</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#faq">FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
     </div>
-    <footer>
-      &copy; 2026 Creator Clip Publisher. All rights reserved.
-    </footer>
-  </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Creator Publishing &amp; Performance Suite</span>
+        <h1>Review, configure, and publish your original clips to TikTok with confidence.</h1>
+        <p>
+          Creator Clip Publisher streamlines the creator publishing workflow—giving you a single
+          workspace to edit captions, verify creator posting limits, configure privacy and
+          interaction settings, publish via TikTok's official Content Posting API, and track
+          engagement metrics.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#workflow">Explore Workflow</a>
+          <a class="btn btn-secondary" href="#compliance">API &amp; Safety Standards</a>
+        </div>
+      </div>
+
+      <div class="preview-card" aria-label="Publishing controls preview">
+        <div class="preview-top">
+          <span class="preview-brand">
+            <img src="./icon.png" alt="" />
+            Publish Controls
+          </span>
+          <span class="pill">TikTok API Ready</span>
+        </div>
+        <div class="preview-field">
+          <span class="preview-label">Caption &amp; Hashtags</span>
+          <div class="preview-box">Editable creator caption and hashtags reviewed before upload</div>
+        </div>
+        <div class="preview-field">
+          <span class="preview-label">Who can view this video</span>
+          <div class="preview-box">Manual selection: Public, Friends, or Only Me (no default)</div>
+        </div>
+        <div class="preview-checks">
+          <span>&#9744; Allow Comments</span>
+          <span>&#9744; Allow Duet</span>
+          <span>&#9744; Allow Stitch</span>
+        </div>
+        <div class="preview-notice">
+          Includes Commercial Content Disclosure toggle and TikTok Music Usage Confirmation before publishing.
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Built for Transparent Creator Publishing</h2>
+        <p>Every step keeps the creator in full control of video metadata, audience settings, and performance insights.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Caption &amp; Metadata Review</h3>
+          <p>Review and edit video captions, titles, and hashtags before any clip is uploaded to TikTok.</p>
+        </div>
+        <div class="card">
+          <h3>Direct Post &amp; Drafts Upload</h3>
+          <p>Supports both TikTok Direct Post (<code>video.publish</code>) and Drafts Inbox (<code>video.upload</code>) using direct <code>FILE_UPLOAD</code> transfers.</p>
+        </div>
+        <div class="card">
+          <h3>Explicit Privacy &amp; Interactions</h3>
+          <p>Queries live creator capabilities via <code>creator_info</code> and requires explicit selection of privacy level and interaction toggles.</p>
+        </div>
+        <div class="card">
+          <h3>Commercial Content Disclosures</h3>
+          <p>Built-in disclosure controls for Your Brand and Branded Content, enforcing TikTok's visibility rules and Music Usage Confirmation.</p>
+        </div>
+        <div class="card">
+          <h3>Engagement &amp; Performance Tracking</h3>
+          <p>Reads authorized account and video stats (<code>user.info.stats</code>, <code>video.list</code>) to display views, likes, comments, and shares.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy-First Local Storage</h3>
+          <p>OAuth credentials and media files remain strictly inside the creator's private workspace with zero third-party data resale.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p>A clear four-step flow powered by TikTok Login Kit, Content Posting API, and creator analytics scopes.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Connect Account</h3>
+          <p>Authorize your TikTok account via OAuth 2.0 Login Kit using explicit user-approved scopes.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Review Clip &amp; Caption</h3>
+          <p>Verify the rendered vertical clip, edit the caption and hashtags, and inspect duration limits.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Set Privacy &amp; Disclosures</h3>
+          <p>Manually choose visibility, interaction permissions, and commercial content disclosures.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Publish &amp; Measure</h3>
+          <p>Upload directly to TikTok via <code>FILE_UPLOAD</code> and review video performance metrics in your dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance">
+      <div class="section-head">
+        <h2>TikTok Integration &amp; Safety Standards</h2>
+        <p>Designed around TikTok's Content Sharing Guidelines and Developer Terms of Service.</p>
+      </div>
+      <div class="compliance-grid">
+        <div class="card">
+          <h3>Creator Control &amp; UX Safeguards</h3>
+          <ul class="compliance-list">
+            <li>Calls <code>/v2/post/publish/creator_info/query/</code> before Direct Post to verify account status and maximum video duration.</li>
+            <li>Displays the connected creator handle clearly prior to publishing.</li>
+            <li>Privacy selector never pre-selects a default option; Comments, Duet, and Stitch default to unchecked.</li>
+            <li>Requires explicit user confirmation with TikTok's Music Usage Confirmation notice.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Data Security &amp; Permissions</h3>
+          <ul class="compliance-list">
+            <li>Requests only the minimum required scopes: <code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>, <code>user.info.stats</code>, and <code>video.list</code>.</li>
+            <li>Never adds third-party watermarks or unauthorized promotional overlays to uploaded videos.</li>
+            <li>Never sells, shares, or exposes creator tokens or metrics to third parties.</li>
+            <li>Permissions can be revoked at any time from TikTok's Security settings.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does Creator Clip Publisher upload videos to TikTok?</summary>
+          <p>Videos are uploaded directly from the creator's authorized workspace using TikTok's official Content Posting API (<code>FILE_UPLOAD</code>) after manual review and confirmation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are videos ever posted without choosing privacy settings?</summary>
+          <p>No. The creator must explicitly review the caption, choose the privacy level, configure comment/duet/stitch preferences, and confirm TikTok's Music Usage Confirmation before publishing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is account and video analytics data used?</summary>
+          <p>Data from <code>user.info.stats</code> and <code>video.list</code> is displayed only inside the creator's private performance dashboard to measure views, likes, comments, and shares.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I revoke access or delete stored data?</summary>
+          <p>You can revoke permissions at any time in TikTok under <em>Settings &amp; privacy &rarr; Security &rarr; Manage app permissions</em>. See our <a href="./privacy.html">Privacy Policy</a> for full details.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./icon.png" alt="Creator Clip Publisher icon" />
+        <span>Creator Clip Publisher</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+      <div>&copy; 2026 Creator Clip Publisher. Not affiliated with or endorsed by TikTok.</div>
+    </div>
+  </footer>
 </body>
 </html>
